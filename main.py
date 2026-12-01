@@ -135,8 +135,8 @@ def main():
   while g['status']=='your_move':
    bs,sd,nc=g['position'].split(' ')
    B=[0,0,0,0]
-   for i,ch2 in enumerate(bs):
-    if ch2!='.':B['bBwW'.index(ch2)]|=1<<i
+   for i,c2 in enumerate(bs):
+    if c2!='.':B['bBwW'.index(c2)]|=1<<i
    bm,bk,wm,wk=B
    t=0 if sd=='b' else 1
    mv=G(bm,bk,wm,wk,t)
