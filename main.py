@@ -63,7 +63,7 @@ def A(bm,bk,wm,wk,t,m):
  else:X[i+1]^=1<<s;X[i+1]|=1<<z
  X[2-i]&=~c;X[3-i]&=~c
  return X
-K=[0];TT={};L=25000;W=10**5;H=[0]*1024
+K=[0];TT={};L=25000;W=100000;H=[0]*1024
 class Z(Exception):...
 def SR(bm,bk,wm,wk,t,nc,d,a,b,pl):
  K[0]+=1
@@ -94,7 +94,7 @@ def QS(bm,bk,wm,wk,t,lo,hi,pl):
  K[0]+=1
  if K[0]>L:raise Z
  v=e(bm,bk,wm,wk)
- if t:v=0-v
+ if t:v=-v
  if hi<=v:return hi
  if v>lo:lo=v
  mv=w(bm,bk,wm,wk,t,1)
@@ -110,7 +110,7 @@ def QS(bm,bk,wm,wk,t,lo,hi,pl):
   if v>lo:lo=v
  return lo
 def CH(bm,bk,wm,wk,t,nc,mv):
- if len(mv)<2:return mv[0]
+ if len(mv)==1:return mv[0]
  K[0]=0;best=mv[0]
  for d in range(1,13):
   try:
